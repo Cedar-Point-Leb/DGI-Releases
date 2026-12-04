@@ -29,17 +29,18 @@ this one. From a clean checkout of its `main` branch:
 
 1. Raise `version` in `apps/desktop/package.json` and commit it. Installed apps
    only take a version higher than their own.
-2. In PowerShell, from the repository root, with the GitHub CLI signed in:
+2. From the repository root, with the GitHub CLI signed in (`gh auth login`) as
+   an account that can write to this repository:
 
-   ```powershell
+   ```bash
    pnpm install
-   $env:GH_TOKEN = (gh auth token)
    pnpm --filter @diab/desktop release
-   Remove-Item Env:GH_TOKEN
    ```
 
 3. Check that the new release here has all three files: the `.exe`, the
    `.exe.blockmap` and `latest.yml`. Without `latest.yml` no installed app is
-   offered the update.
+   offered the update. If an upload was cut off, delete that release and its tag
+   (`gh release delete v<version> --cleanup-tag --repo Cedar-Point-Leb/DGI-Releases`)
+   and run the command again.
 
 The full notes are in `apps/desktop/README.md` in the source repository.
