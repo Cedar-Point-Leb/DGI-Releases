@@ -29,9 +29,10 @@ this one. From a clean checkout of its `main` branch:
 
 1. Raise `version` in `apps/desktop/package.json` and commit it. Installed apps
    only take a version higher than their own.
-2. In PowerShell, with the GitHub CLI signed in:
+2. In PowerShell, from the repository root, with the GitHub CLI signed in:
 
    ```powershell
+   pnpm install
    $env:GH_TOKEN = (gh auth token)
    pnpm --filter @diab/desktop release
    Remove-Item Env:GH_TOKEN
